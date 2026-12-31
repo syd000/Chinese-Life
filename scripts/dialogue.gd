@@ -2,11 +2,9 @@
 # The ONE dialogue box, used by both objects and NPCs.
 #   Object: inner thought, text only.
 #   NPC:    the same box plus a name and a portrait.
-# Colors, sizes and positions: open dialogue.tscn and edit them there.
+# Sizes and positions: edit dialogue.tscn. Colors: assets/ui/game_theme.tres.
 extends CanvasLayer
 
-const NEW_COLOR := Color("34d399")      # first time seeing a word
-const GRAMMAR_COLOR := Color("fbbf24")  # words marked "grammar": true
 const LEAVE := ["离开", "Leave", ""]
 const ASK_ENGLISH := "你 可以 用 英语 再 说 一遍 吗？"
 
@@ -21,7 +19,8 @@ const ASK_ENGLISH := "你 可以 用 英语 再 说 一遍 吗？"
 @onready var english_label: Label = %English
 @onready var choices_box: VBoxContainer = %Choices
 @onready var continue_label: Label = %Continue
-@onready var word_added_label: Label = %WordAdded
+@onready var toast: PanelContainer = %WordAdded
+@onready var toast_text: Label = %WordAddedText
 
 var active := false
 
@@ -36,7 +35,7 @@ var _toast: Tween
 
 func _ready() -> void:
 	_show_box(false)
-	word_added_label.modulate.a = 0.0
+	toast.modulate.a = 0.0
 	GameData.pinyin_changed.connect(func(): if active: _redraw())
 	GameData.word_added.connect(_on_word_added)
 
@@ -115,15 +114,14 @@ func _is_waiting_for_choice() -> bool:
 func _draw_words() -> void:
 	_clear(words_box)
 	for word in _words:
-		var color := Color.TRANSPARENT   # transparent = normal text color
+		var style := ""
 		if word.is_new:
-			color = NEW_COLOR
+			style = "NewWordLabel"
 		elif word.grammar:
-			color = GRAMMAR_COLOR
-		words_box.add_child(GameData.word_block(word, hanzi_size, pinyin_size, color))
+			style = "GrammarLabel"
+		words_box.add_child(GameData.word_block(word, hanzi_size, pinyin_size, style))
 
 
-# Order: your choices, then Leave, then "say it in English" (always last).
 func _draw_choices() -> void:
 	_clear(choices_box)
 	_choices = []
@@ -144,6 +142,7 @@ func _choice_button(index: int) -> Button:
 	var choice: Array = _choices[index]
 	var button := Button.new()
 	button.focus_mode = Control.FOCUS_NONE
+	button.theme_type_variation = "ChoiceButton"
 	button.pressed.connect(choose.bind(index))
 
 	var margin := MarginContainer.new()
@@ -166,14 +165,14 @@ func _choice_button(index: int) -> Button:
 	line.add_theme_constant_override("h_separation", 6)
 	rows.add_child(line)
 
-	var number := GameData.make_label("%d." % (index + 1), choice_hanzi_size)
+	var number := GameData.make_label("%d." % (index + 1), choice_hanzi_size, "InteractionLabel")
 	number.size_flags_vertical = Control.SIZE_SHRINK_END
 	line.add_child(number)
 	for word in GameData.split_sentence(choice[0]):
 		line.add_child(GameData.word_block(word, choice_hanzi_size, choice_pinyin_size))
 
 	if _english and choice.size() > 1:
-		var english := GameData.make_label(choice[1], choice_pinyin_size + 1)
+		var english := GameData.make_label(choice[1], choice_pinyin_size + 2, "EnglishLabel")
 		english.horizontal_alignment = HORIZONTAL_ALIGNMENT_LEFT
 		rows.add_child(english)
 	return button
@@ -215,14 +214,20 @@ func _unhandled_input(event: InputEvent) -> void:
 		get_viewport().set_input_as_handled()
 
 
-func _on_word_added(word: String) -> void:
-	word_added_label.text = "WORD ADDED: " + word
+func hide_toast() -> void:
 	if _toast:
 		_toast.kill()
-	word_added_label.modulate.a = 1.0
+	toast.modulate.a = 0.0
+
+
+func _on_word_added(word: String) -> void:
+	toast_text.text = "WORD ADDED: " + word
+	if _toast:
+		_toast.kill()
+	toast.modulate.a = 1.0
 	_toast = create_tween()
 	_toast.tween_interval(1.5)
-	_toast.tween_property(word_added_label, "modulate:a", 0.0, 0.5)
+	_toast.tween_property(toast, "modulate:a", 0.0, 0.5)
 
 
 func _clear(box: Container) -> void:

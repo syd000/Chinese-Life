@@ -127,7 +127,8 @@ func _notification(what: int) -> void:
 
 # ONE word: pinyin centered right above its character(s), punctuation after.
 # Used by the dialogue, the choices and the clock.
-func word_block(word: Dictionary, big: int, small: int, color := Color.TRANSPARENT) -> Control:
+# style = "", "NewWordLabel" or "GrammarLabel" (see game_theme.gd)
+func word_block(word: Dictionary, big: int, small: int, style := "") -> Control:
 	var block := HBoxContainer.new()
 	block.add_theme_constant_override("separation", 0)
 
@@ -136,11 +137,8 @@ func word_block(word: Dictionary, big: int, small: int, color := Color.TRANSPARE
 	if word.english != "":
 		add_definition(column, word.hanzi, word.pinyin, word.english)
 	if show_pinyin:
-		column.add_child(make_label(word.pinyin if word.pinyin != "" else " ", small))
-	var hanzi := make_label(word.hanzi, big)
-	if color != Color.TRANSPARENT:   # transparent = normal text color
-		hanzi.add_theme_color_override("font_color", color)
-	column.add_child(hanzi)
+		column.add_child(make_label(word.pinyin if word.pinyin != "" else " ", small, "PinyinLabel"))
+	column.add_child(make_label(word.hanzi, big, style))
 	block.add_child(column)
 
 	if word.punct != "":
@@ -163,9 +161,10 @@ func _on_node_added(node: Node) -> void:
 		node.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
 
 
-func make_label(text: String, font_size: int) -> Label:
+func make_label(text: String, font_size: int, style := "") -> Label:
 	var label := Label.new()
 	label.text = text
+	label.theme_type_variation = style
 	label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	label.add_theme_font_size_override("font_size", font_size)
 	return label

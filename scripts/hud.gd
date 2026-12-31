@@ -53,6 +53,7 @@ func _set_paused(value: bool) -> void:
 
 func _to_menu() -> void:
 	Dialogue.close()
+	Dialogue.hide_toast()
 	_set_paused(false)
 	get_tree().change_scene_to_file(MENU_SCENE)
 

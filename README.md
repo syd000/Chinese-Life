@@ -1,37 +1,68 @@
 # Chinese Life
 
-A small Godot 4 Mandarin-learning life game.
+A cozy 2D life simulation game designed to make learning Mandarin Chinese more interactive and enjoyable.
 
-## Audio
+## Overview
 
-- `scripts/audio_manager.gd`: music, button sounds and macOS Mandarin TTS.
-- Assign `music`, `hover_sound` and `click_sound` in the Audio autoload Inspector, or load them in `_ready()` after importing audio.
-- Music loops automatically. Dialogue reads once per new line; choices read on hover. Tingting is the default macOS voice.
-- Speech uses `/usr/bin/say`; other platforms need another backend.
+Chinese Life combines language learning with everyday life simulation. Instead of relying on traditional quizzes or flashcards, players learn Chinese by exploring their surroundings, interacting with characters, and discovering new vocabulary through natural conversations and activities.
 
-## Colors
+## Features
 
-- Edit `scripts/color_theme.gd` to change all palette colors, border width and radius.
-- `Palette.apply(control)` styles a scene subtree and new children.
+- Interactive NPCs and objects
+- Branching dialogue and choices
+- Hanzi, pinyin, and English translations
+- Hoverable vocabulary definitions
+- Mandarin text-to-speech
+- Unlockable vocabulary dictionary
+- Dynamic time and weather system
+- Background music and sound effects
+- Customizable color theme
+- Data-driven vocabulary and dialogue using JSON
 
-## Data
+## Screenshots
 
-- `data/words.json`: Hanzi keys, `py` pinyin, `en` English, `cat` category, optional `grammar` and `ex`.
-- `data/npcs.json`: NPC dialogue.
-- `data/objects.json`: object dialogue.
-- `data/calendar.json`: time and weather.
-- Separate words in dialogue with spaces so the game can look them up. Punctuation attaches to the preceding word.
+![Screenshot](screenshots/demo.png)
 
-## Weather art
+## Technologies
 
-Optional PNGs in `assets/ui/`: `weather_sunny.png`, `weather_cloudy.png`, `weather_overcast.png`, `weather_rain.png`, `weather_wind.png`, `weather_snow.png`, `sun.png`, `moon.png`. Missing files use `icon.svg`.
+- Language: GDScript, JSON
+- Framework / Engine: Godot 4
+- Tools: Godot Engine, Git, macOS Text-to-Speech
 
-## Controls
+## How to Run
 
-- WASD: move
-- E: interact / advance dialogue
-- 1–9: select dialogue choice
-- P: toggle pinyin
-- Esc: pause / close dictionary
+1. Install Godot 4.
+2. Clone or download this repository.
+3. Open Godot and select **Import**.
+4. Locate the `project.godot` file.
+5. Open the project and press **F5** to run.
 
-Open `project.godot` in Godot. Audio assets and final artwork are not included.
+## What I Learned
+
+- Building reusable UI components
+- Managing global systems with Godot autoloads
+- Implementing branching dialogue
+- Working with JSON-based game data
+- Creating interactive vocabulary systems
+- Integrating text-to-speech and audio
+- Managing UI layers and hover interactions
+- Separating game logic from visual styling
+
+## Future Improvements
+
+- Additional NPCs and dialogue
+- More locations and interactable objects
+- Farming, cooking, and shopping activities
+- Chinese vocabulary minigames
+- Expanded weather and seasonal systems
+- Custom character animations and artwork
+- Improved audio and pronunciation support
+- Larger vocabulary and grammar library
+
+## Credits
+
+- [Godot Engine](https://godotengine.org/) — Game engine
+- Godot project icon — Placeholder artwork
+- macOS Text-to-Speech — Mandarin pronunciation
+
+Additional asset credits will be added as the project develops.

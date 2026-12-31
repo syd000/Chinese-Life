@@ -1,15 +1,15 @@
-[gd_scene format=3]
+[gd_scene format=3 uid="uid://bjfyer1lxxba6"]
 
-[ext_resource type="Script" path="res://scripts/hud.gd" id="1"]
+[ext_resource type="Script" uid="uid://bigy1t46a2l3s" path="res://scripts/hud.gd" id="1"]
 [ext_resource type="Texture2D" uid="uid://bll3vkaiboyob" path="res://assets/ui/icon.svg" id="2"]
 [ext_resource type="PackedScene" path="res://scenes/ui/dictionary.tscn" id="3"]
 
-[node name="HUD" type="CanvasLayer"]
+[node name="HUD" type="CanvasLayer" unique_id=2035576873]
 process_mode = 3
 layer = 20
 script = ExtResource("1")
 
-[node name="Root" type="Control" parent="."]
+[node name="Root" type="Control" parent="." unique_id=943146863]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -18,45 +18,41 @@ grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
 
-[node name="BookButton" type="TextureButton" parent="Root"]
+[node name="BookButton" type="TextureButton" parent="Root" unique_id=447470664]
 unique_name_in_owner = true
 layout_mode = 0
-offset_left = 20.0
-offset_top = 16.0
-offset_right = 84.0
-offset_bottom = 80.0
+offset_left = 26.0
+offset_top = 207.0
+offset_right = 90.0
+offset_bottom = 271.0
 tooltip_text = "词典  Dictionary"
 focus_mode = 0
 texture_normal = ExtResource("2")
 ignore_texture_size = true
 stretch_mode = 5
 
-[node name="ClockPanel" type="PanelContainer" parent="Root"]
+[node name="ClockPanel" type="PanelContainer" parent="Root" unique_id=510007524]
 layout_mode = 0
-offset_left = 98.0
+offset_left = 20.0
 offset_top = 14.0
-offset_right = 370.0
+offset_right = 292.0
 offset_bottom = 180.0
 
-[node name="Margin" type="MarginContainer" parent="Root/ClockPanel"]
-layout_mode = 2
-theme_override_constants/margin_left = 12
-theme_override_constants/margin_top = 4
-theme_override_constants/margin_right = 12
-theme_override_constants/margin_bottom = 6
-
-[node name="Rows" type="VBoxContainer" parent="Root/ClockPanel/Margin"]
+[node name="Margin" type="MarginContainer" parent="Root/ClockPanel" unique_id=1214428693]
 layout_mode = 2
 
-[node name="DateRow" type="HBoxContainer" parent="Root/ClockPanel/Margin/Rows"]
+[node name="Rows" type="VBoxContainer" parent="Root/ClockPanel/Margin" unique_id=985083260]
+layout_mode = 2
+
+[node name="DateRow" type="HBoxContainer" parent="Root/ClockPanel/Margin/Rows" unique_id=1941275407]
 unique_name_in_owner = true
 layout_mode = 2
 
-[node name="TimeLine" type="HBoxContainer" parent="Root/ClockPanel/Margin/Rows"]
+[node name="TimeLine" type="HBoxContainer" parent="Root/ClockPanel/Margin/Rows" unique_id=1423768025]
 layout_mode = 2
 theme_override_constants/separation = 10
 
-[node name="TimeIcon" type="TextureRect" parent="Root/ClockPanel/Margin/Rows/TimeLine"]
+[node name="TimeIcon" type="TextureRect" parent="Root/ClockPanel/Margin/Rows/TimeLine" unique_id=587504754]
 unique_name_in_owner = true
 custom_minimum_size = Vector2(40, 40)
 layout_mode = 2
@@ -65,15 +61,15 @@ texture = ExtResource("2")
 expand_mode = 1
 stretch_mode = 5
 
-[node name="TimeRow" type="HBoxContainer" parent="Root/ClockPanel/Margin/Rows/TimeLine"]
+[node name="TimeRow" type="HBoxContainer" parent="Root/ClockPanel/Margin/Rows/TimeLine" unique_id=920182764]
 unique_name_in_owner = true
 layout_mode = 2
 
-[node name="WeatherLine" type="HBoxContainer" parent="Root/ClockPanel/Margin/Rows"]
+[node name="WeatherLine" type="HBoxContainer" parent="Root/ClockPanel/Margin/Rows" unique_id=248551963]
 layout_mode = 2
 theme_override_constants/separation = 10
 
-[node name="WeatherIcon" type="TextureRect" parent="Root/ClockPanel/Margin/Rows/WeatherLine"]
+[node name="WeatherIcon" type="TextureRect" parent="Root/ClockPanel/Margin/Rows/WeatherLine" unique_id=781659662]
 unique_name_in_owner = true
 custom_minimum_size = Vector2(40, 40)
 layout_mode = 2
@@ -82,16 +78,16 @@ texture = ExtResource("2")
 expand_mode = 1
 stretch_mode = 5
 
-[node name="WeatherRow" type="HBoxContainer" parent="Root/ClockPanel/Margin/Rows/WeatherLine"]
+[node name="WeatherRow" type="HBoxContainer" parent="Root/ClockPanel/Margin/Rows/WeatherLine" unique_id=975045925]
 unique_name_in_owner = true
 layout_mode = 2
 
-[node name="Dictionary" parent="Root" instance=ExtResource("3")]
+[node name="Dictionary" parent="Root" unique_id=770428562 instance=ExtResource("3")]
 unique_name_in_owner = true
 visible = false
 layout_mode = 1
 
-[node name="PauseMenu" type="ColorRect" parent="Root"]
+[node name="PauseMenu" type="ColorRect" parent="Root" unique_id=685923761]
 unique_name_in_owner = true
 visible = false
 layout_mode = 1
@@ -100,9 +96,9 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-color = Color(0, 0, 0, 0.6)
+color = Color(0.22, 0.14, 0.08, 0.65)
 
-[node name="Center" type="CenterContainer" parent="Root/PauseMenu"]
+[node name="Center" type="CenterContainer" parent="Root/PauseMenu" unique_id=2069595653]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -110,24 +106,29 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 
-[node name="Buttons" type="VBoxContainer" parent="Root/PauseMenu/Center"]
+[node name="Panel" type="PanelContainer" parent="Root/PauseMenu/Center" unique_id=2035642038]
+layout_mode = 2
+theme_type_variation = &"BookPanel"
+
+[node name="Buttons" type="VBoxContainer" parent="Root/PauseMenu/Center/Panel" unique_id=818825268]
 custom_minimum_size = Vector2(300, 0)
 layout_mode = 2
 theme_override_constants/separation = 14
 
-[node name="Title" type="Label" parent="Root/PauseMenu/Center/Buttons"]
+[node name="Title" type="Label" parent="Root/PauseMenu/Center/Panel/Buttons" unique_id=680050505]
 layout_mode = 2
+theme_type_variation = &"HeaderLabel"
 theme_override_font_sizes/font_size = 36
 text = "暂停  Paused"
 horizontal_alignment = 1
 
-[node name="Resume" type="Button" parent="Root/PauseMenu/Center/Buttons"]
+[node name="Resume" type="Button" parent="Root/PauseMenu/Center/Panel/Buttons" unique_id=338321577]
 unique_name_in_owner = true
 layout_mode = 2
 theme_override_font_sizes/font_size = 22
 text = "继续  Resume"
 
-[node name="ToMenu" type="Button" parent="Root/PauseMenu/Center/Buttons"]
+[node name="ToMenu" type="Button" parent="Root/PauseMenu/Center/Panel/Buttons" unique_id=750882695]
 unique_name_in_owner = true
 layout_mode = 2
 theme_override_font_sizes/font_size = 22

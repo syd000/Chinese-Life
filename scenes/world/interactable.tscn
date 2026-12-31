@@ -24,5 +24,6 @@ offset_top = -44.0
 offset_right = 15.0
 offset_bottom = -18.0
 theme_override_fonts/font = ExtResource("3_7485i")
+theme_type_variation = &"PromptLabel"
 text = "E"
 horizontal_alignment = 1

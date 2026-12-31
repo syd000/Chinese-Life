@@ -61,6 +61,7 @@ func open() -> void:
 
 func _card(id: String) -> Button:
 	var card := Button.new()
+	card.theme_type_variation = "CardButton"
 	card.custom_minimum_size = Vector2(0, 92)
 	card.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	card.focus_mode = Control.FOCUS_NONE
