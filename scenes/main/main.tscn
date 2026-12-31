@@ -1,0 +1,40 @@
+[gd_scene format=3 uid="uid://bo2h70ptbodo1"]
+
+[ext_resource type="PackedScene" uid="uid://c4863w2oayduc" path="res://scenes/player/player.tscn" id="1_iuonh"]
+[ext_resource type="PackedScene" uid="uid://c2wvfnv31gc2e" path="res://scenes/npcs/npc.tscn" id="2_k2fmo"]
+[ext_resource type="PackedScene" uid="uid://bp2in1nb57cks" path="res://scenes/ui/dialogueUI.tscn" id="3_k2fmo"]
+[ext_resource type="PackedScene" uid="uid://b36v67sqbb7fc" path="res://scenes/objects/interactable_object.tscn" id="4_l3cfh"]
+
+[node name="Main" type="Node2D" unique_id=1436284859]
+
+[node name="Player" parent="." unique_id=1678611095 instance=ExtResource("1_iuonh")]
+
+[node name="Mom" parent="." unique_id=575390474 instance=ExtResource("2_k2fmo")]
+npc_id = "mom"
+
+[node name="InteractionArea" parent="Mom" index="2" unique_id=378063380]
+target_type = "npc"
+target_id = "mom"
+
+[node name="Dad" parent="." unique_id=1713553925 instance=ExtResource("2_k2fmo")]
+npc_id = "dad"
+
+[node name="InteractionArea" parent="Dad" index="2" unique_id=378063380]
+target_type = "npc"
+target_id = "dad"
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1788481904]
+
+[node name="DialogueUI" parent="CanvasLayer" unique_id=984085987 instance=ExtResource("3_k2fmo")]
+
+[node name="Refridgerator" parent="." unique_id=147532913 instance=ExtResource("4_l3cfh")]
+target_id = "refridgerator"
+
+[node name="Television" parent="." unique_id=2066297404 instance=ExtResource("4_l3cfh")]
+target_id = "television"
+
+[node name="Sofa" parent="." unique_id=813167283 instance=ExtResource("4_l3cfh")]
+target_id = "sofa"
+
+[editable path="Mom"]
+[editable path="Dad"]

@@ -1,0 +1,450 @@
+
+{
+  "mom_intro": {
+	"lines": [
+	  {
+		"tokens": [
+		  {
+			"hanzi": "这是",
+			"pinyin": "zhè shì",
+			"vocab_id": "这是"
+		  },
+		  {
+			"hanzi": "我的",
+			"pinyin": "wǒ de",
+			"vocab_id": "我的"
+		  },
+		  {
+			"hanzi": "妈妈。",
+			"pinyin": "māma",
+			"vocab_id": "妈妈"
+		  }
+		],
+		"english": "This is my mother."
+	  }
+	],
+	"choices": [
+	  {
+		"hanzi": "和她说话",
+		"english": "Talk to her",
+		"next": "mom_talk"
+	  },
+	  {
+		"hanzi": "离开",
+		"english": "Leave",
+		"action": "close"
+	  }
+	]
+  },
+
+  "mom_talk": {
+	"lines": [
+	  {
+		"tokens": [
+		  {
+			"hanzi": "你",
+			"pinyin": "nǐ",
+			"vocab_id": "你"
+		  },
+		  {
+			"hanzi": "今天",
+			"pinyin": "jīntiān",
+			"vocab_id": "今天"
+		  },
+		  {
+			"hanzi": "想",
+			"pinyin": "xiǎng",
+			"vocab_id": "想"
+		  },
+		  {
+			"hanzi": "吃",
+			"pinyin": "chī",
+			"vocab_id": "吃"
+		  },
+		  {
+			"hanzi": "什么？",
+			"pinyin": "shénme",
+			"vocab_id": "什么"
+		  }
+		],
+		"english": "What do you want to eat today?"
+	  }
+	],
+	"choices": [
+	  {
+		"hanzi": "我想吃面条。",
+		"english": "I want noodles.",
+		"next": "mom_noodles"
+	  },
+	  {
+		"hanzi": "我想吃米饭。",
+		"english": "I want rice.",
+		"next": "mom_rice"
+	  },
+	  {
+		"hanzi": "我不知道。",
+		"english": "I don't know.",
+		"next": "mom_unsure"
+	  },
+	  {
+		"hanzi": "离开",
+		"english": "Leave",
+		"action": "close"
+	  }
+	]
+  },
+
+  "mom_noodles": {
+	"lines": [
+	  {
+		"tokens": [
+		  {
+			"hanzi": "好的！",
+			"pinyin": "hǎo de",
+			"vocab_id": "好的"
+		  }
+		],
+		"english": "Okay!"
+	  }
+	],
+	"choices": [
+	  {
+		"hanzi": "离开",
+		"action": "close"
+	  }
+	]
+  },
+
+  "mom_rice": {
+	"lines": [
+	  {
+		"tokens": [
+		  {
+			"hanzi": "好的！",
+			"pinyin": "hǎo de",
+			"vocab_id": "好的"
+		  }
+		],
+		"english": "Okay!"
+	  }
+	],
+	"choices": [
+	  {
+		"hanzi": "离开",
+		"action": "close"
+	  }
+	]
+  },
+
+  "mom_unsure": {
+	"lines": [
+	  {
+		"tokens": [
+		  {
+			"hanzi": "没关系。",
+			"pinyin": "méi guānxi",
+			"vocab_id": "没关系"
+		  }
+		],
+		"english": "That's okay."
+	  }
+	],
+	"choices": [
+	  {
+		"hanzi": "离开",
+		"action": "close"
+	  }
+	]
+  },
+
+  "dad_intro": {
+	"lines": [
+	  {
+		"tokens": [
+		  {
+			"hanzi": "这是",
+			"pinyin": "zhè shì",
+			"vocab_id": "这是"
+		  },
+		  {
+			"hanzi": "我的",
+			"pinyin": "wǒ de",
+			"vocab_id": "我的"
+		  },
+		  {
+			"hanzi": "爸爸。",
+			"pinyin": "bàba",
+			"vocab_id": "爸爸"
+		  }
+		],
+		"english": "This is my father."
+	  }
+	],
+	"choices": [
+	  {
+		"hanzi": "和他说话",
+		"next": "dad_talk"
+	  },
+	  {
+		"hanzi": "离开",
+		"action": "close"
+	  }
+	]
+  },
+
+  "dad_talk": {
+	"lines": [
+	  {
+		"tokens": [
+		  {
+			"hanzi": "你",
+			"pinyin": "nǐ",
+			"vocab_id": "你"
+		  },
+		  {
+			"hanzi": "想",
+			"pinyin": "xiǎng",
+			"vocab_id": "想"
+		  },
+		  {
+			"hanzi": "帮忙",
+			"pinyin": "bāngmáng",
+			"vocab_id": "帮忙"
+		  },
+		  {
+			"hanzi": "吗？",
+			"pinyin": "ma",
+			"vocab_id": "吗"
+		  }
+		],
+		"english": "Do you want to help?"
+	  }
+	],
+	"choices": [
+	  {
+		"hanzi": "好的！",
+		"next": "dad_yes"
+	  },
+	  {
+		"hanzi": "不了。",
+		"action": "close"
+	  }
+	]
+  },
+
+  "dad_yes": {
+	"lines": [
+	  {
+		"tokens": [
+		  {
+			"hanzi": "我们",
+			"pinyin": "wǒmen",
+			"vocab_id": "我们"
+		  },
+		  {
+			"hanzi": "去",
+			"pinyin": "qù",
+			"vocab_id": "去"
+		  },
+		  {
+			"hanzi": "花园。",
+			"pinyin": "huāyuán",
+			"vocab_id": "花园"
+		  }
+		],
+		"english": "Let's go to the garden."
+	  }
+	],
+	"choices": [
+	  {
+		"hanzi": "离开",
+		"action": "close"
+	  }
+	]
+  },
+
+  "fridge_intro": {
+	"lines": [
+	  {
+		"tokens": [
+		  {
+			"hanzi": "这是",
+			"pinyin": "zhè shì",
+			"vocab_id": "这是"
+		  },
+		  {
+			"hanzi": "冰箱。",
+			"pinyin": "bīngxiāng",
+			"vocab_id": "冰箱"
+		  }
+		],
+		"english": "This is a refrigerator."
+	  }
+	],
+	"choices": [
+	  {
+		"hanzi": "打开冰箱",
+		"next": "fridge_open"
+	  },
+	  {
+		"hanzi": "看看里面",
+		"next": "fridge_inside"
+	  },
+	  {
+		"hanzi": "离开",
+		"action": "close"
+	  }
+	]
+  },
+
+  "fridge_open": {
+	"lines": [
+	  {
+		"tokens": [
+		  {
+			"hanzi": "我",
+			"pinyin": "wǒ",
+			"vocab_id": "我"
+		  },
+		  {
+			"hanzi": "打开",
+			"pinyin": "dǎkāi",
+			"vocab_id": "打开"
+		  },
+		  {
+			"hanzi": "冰箱。",
+			"pinyin": "bīngxiāng",
+			"vocab_id": "冰箱"
+		  }
+		],
+		"english": "I open the refrigerator."
+	  }
+	],
+	"choices": [
+	  {
+		"hanzi": "离开",
+		"action": "close"
+	  }
+	]
+  },
+
+  "fridge_inside": {
+	"lines": [
+	  {
+		"tokens": [
+		  {
+			"hanzi": "里面",
+			"pinyin": "lǐmiàn",
+			"vocab_id": "里面"
+		  },
+		  {
+			"hanzi": "有",
+			"pinyin": "yǒu",
+			"vocab_id": "有"
+		  },
+		  {
+			"hanzi": "鸡蛋",
+			"pinyin": "jīdàn",
+			"vocab_id": "鸡蛋"
+		  },
+		  {
+			"hanzi": "和",
+			"pinyin": "hé",
+			"vocab_id": "和",
+			"grammar": true
+		  },
+		  {
+			"hanzi": "牛奶。",
+			"pinyin": "niúnǎi",
+			"vocab_id": "牛奶"
+		  }
+		],
+		"english": "There are eggs and milk inside."
+	  }
+	],
+	"choices": [
+	  {
+		"hanzi": "离开",
+		"action": "close"
+	  }
+	]
+  },
+
+  "tv_intro": {
+	"lines": [
+	  {
+		"tokens": [
+		  {
+			"hanzi": "这是",
+			"pinyin": "zhè shì",
+			"vocab_id": "这是"
+		  },
+		  {
+			"hanzi": "电视。",
+			"pinyin": "diànshì",
+			"vocab_id": "电视"
+		  }
+		],
+		"english": "This is a television."
+	  }
+	],
+	"choices": [
+	  {
+		"hanzi": "离开",
+		"action": "close"
+	  }
+	]
+  },
+
+  "sofa_intro": {
+	"lines": [
+	  {
+		"tokens": [
+		  {
+			"hanzi": "这是",
+			"pinyin": "zhè shì",
+			"vocab_id": "这是"
+		  },
+		  {
+			"hanzi": "沙发。",
+			"pinyin": "shāfā",
+			"vocab_id": "沙发"
+		  }
+		],
+		"english": "This is a sofa."
+	  }
+	],
+	"choices": [
+	  {
+		"hanzi": "离开",
+		"action": "close"
+	  }
+	]
+  },
+
+  "bicycle_intro": {
+	"lines": [
+	  {
+		"tokens": [
+		  {
+			"hanzi": "这是",
+			"pinyin": "zhè shì",
+			"vocab_id": "这是"
+		  },
+		  {
+			"hanzi": "自行车。",
+			"pinyin": "zìxíngchē",
+			"vocab_id": "自行车"
+		  }
+		],
+		"english": "This is a bicycle."
+	  }
+	],
+	"choices": [
+	  {
+		"hanzi": "离开",
+		"action": "close"
+	  }
+	]
+  }
+}

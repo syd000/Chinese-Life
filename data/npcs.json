@@ -1,0 +1,23 @@
+
+{
+  "mom": {
+	"id": "mom",
+	"name": "妈妈",
+	"relationship": "mother",
+	"sprite": "res://assets/characters/mom.png",
+	"emotion": "happy",
+	"intro_dialogue": "mom_intro",
+	"dialogue": "mom_talk",
+	"quests": []
+  },
+  "dad": {
+	"id": "dad",
+	"name": "爸爸",
+	"relationship": "father",
+	"sprite": "res://assets/characters/dad.png",
+	"emotion": "happy",
+	"intro_dialogue": "dad_intro",
+	"dialogue": "dad_talk",
+	"quests": []
+  }
+}

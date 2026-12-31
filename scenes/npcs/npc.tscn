@@ -1,0 +1,22 @@
+[gd_scene format=3 uid="uid://c2wvfnv31gc2e"]
+
+[ext_resource type="Script" uid="uid://dtm5tay6t3ham" path="res://scripts/npc.gd" id="1_m5fb5"]
+[ext_resource type="Script" uid="uid://byw5u8um3a432" path="res://scripts/interactable.gd" id="2_5ejjj"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_p1a37"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_uit3j"]
+
+[node name="NPC" type="CharacterBody2D" unique_id=575390474]
+script = ExtResource("1_m5fb5")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1356200203]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1752006827]
+shape = SubResource("RectangleShape2D_p1a37")
+
+[node name="InteractionArea" type="Area2D" parent="." unique_id=378063380]
+script = ExtResource("2_5ejjj")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="InteractionArea" unique_id=603873266]
+shape = SubResource("RectangleShape2D_uit3j")
