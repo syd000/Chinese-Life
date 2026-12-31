@@ -1,0 +1,21 @@
+{
+  "家庭": {"py": "jiātíng", "en": "Family"},
+  "家里": {"py": "jiā lǐ", "en": "At home"},
+  "食物": {"py": "shíwù", "en": "Food"},
+  "句型": {"py": "jùxíng", "en": "Sentence patterns"},
+  "代词": {"py": "dàicí", "en": "Pronouns"},
+  "时间": {"py": "shíjiān", "en": "Time"},
+  "动作": {"py": "dòngzuò", "en": "Actions"},
+  "语法": {"py": "yǔfǎ", "en": "Grammar"},
+  "日常": {"py": "rìcháng", "en": "Everyday phrases"},
+  "方位": {"py": "fāngwèi", "en": "Positions"},
+  "交通": {"py": "jiāotōng", "en": "Transport"},
+  "动物": {"py": "dòngwù", "en": "Animals"},
+  "颜色": {"py": "yánsè", "en": "Colors"},
+  "衣服": {"py": "yīfu", "en": "Clothing"},
+  "身体": {"py": "shēntǐ", "en": "Body"},
+  "感觉": {"py": "gǎnjué", "en": "Feelings"},
+  "天气": {"py": "tiānqì", "en": "Weather"},
+  "购物": {"py": "gòuwù", "en": "Shopping"},
+  "职业": {"py": "zhíyè", "en": "Jobs"}
+}

@@ -46,6 +46,10 @@ func set_emotion(new_emotion: String) -> void:
 	prompt.position.y = -height / 2 - 26
 
 
+func is_under_mouse() -> bool:
+	return sprite.get_rect().has_point(sprite.get_local_mouse_position())
+
+
 func current_texture() -> Texture2D:
 	return sprite.texture
 

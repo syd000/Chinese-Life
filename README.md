@@ -1,13 +1,37 @@
-# Chinese Life update
+# Chinese Life
 
-Replace files at matching paths in your existing project. Close Godot first and back up your project.
+A small Godot 4 Mandarin-learning life game.
 
-- scripts/: all 7 scripts
-- data/: all 4 JSON files (original content preserved; vocabulary missing IDs added)
-- scenes/player/: player scene and generated SpriteFrames resource
+## Audio
 
-Set ContentDB, Vocabulary, DialogueManager autoloads in that order if not already present. Set main scene if needed. NPC and main scenes are intentionally not replaced so your instance edits remain.
+- `scripts/audio_manager.gd`: music, button sounds and macOS Mandarin TTS.
+- Assign `music`, `hover_sound` and `click_sound` in the Audio autoload Inspector, or load them in `_ready()` after importing audio.
+- Music loops automatically. Dialogue reads once per new line; choices read on hover. Tingting is the default macOS voice.
+- Speech uses `/usr/bin/say`; other platforms need another backend.
 
-Sprite sheet: 48x48 cells, rows 6/8/9/10 idle, 11/13/14/15 walk, 16/18/19/20 run; four columns. Run animation uses its own frames. Godot was not available to run the project.
+## Colors
 
-Vocabulary translations added where known; remaining blank meanings require review.
+- Edit `scripts/color_theme.gd` to change all palette colors, border width and radius.
+- `Palette.apply(control)` styles a scene subtree and new children.
+
+## Data
+
+- `data/words.json`: Hanzi keys, `py` pinyin, `en` English, `cat` category, optional `grammar` and `ex`.
+- `data/npcs.json`: NPC dialogue.
+- `data/objects.json`: object dialogue.
+- `data/calendar.json`: time and weather.
+- Separate words in dialogue with spaces so the game can look them up. Punctuation attaches to the preceding word.
+
+## Weather art
+
+Optional PNGs in `assets/ui/`: `weather_sunny.png`, `weather_cloudy.png`, `weather_overcast.png`, `weather_rain.png`, `weather_wind.png`, `weather_snow.png`, `sun.png`, `moon.png`. Missing files use `icon.svg`.
+
+## Controls
+
+- WASD: move
+- E: interact / advance dialogue
+- 1–9: select dialogue choice
+- P: toggle pinyin
+- Esc: pause / close dictionary
+
+Open `project.godot` in Godot. Audio assets and final artwork are not included.

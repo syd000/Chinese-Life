@@ -8,10 +8,12 @@ extends CanvasLayer
 const NEW_COLOR := Color("34d399")      # first time seeing a word
 const GRAMMAR_COLOR := Color("fbbf24")  # words marked "grammar": true
 const LEAVE := ["离开", "Leave", ""]
-const ASK_ENGLISH := "你可以用英语再说一遍吗？"
+const ASK_ENGLISH := "你 可以 用 英语 再 说 一遍 吗？"
 
 @export var hanzi_size := 28
 @export var pinyin_size := 15
+@export var choice_hanzi_size := 20
+@export var choice_pinyin_size := 12
 
 @onready var portrait: TextureRect = %Portrait
 @onready var name_label: Label = %Name
@@ -22,7 +24,6 @@ const ASK_ENGLISH := "你可以用英语再说一遍吗？"
 @onready var word_added_label: Label = %WordAdded
 
 var active := false
-var show_pinyin := true   # press P to toggle
 
 var _thing: Node          # the Interactable being talked to
 var _part: Dictionary     # the current block, e.g. "start"
@@ -34,8 +35,9 @@ var _toast: Tween
 
 
 func _ready() -> void:
-	visible = false
+	_show_box(false)
 	word_added_label.modulate.a = 0.0
+	GameData.pinyin_changed.connect(func(): if active: _redraw())
 	GameData.word_added.connect(_on_word_added)
 
 
@@ -44,15 +46,22 @@ func open(thing: Node) -> void:
 		return
 	_thing = thing
 	active = true
-	visible = true
+	_show_box(true)
 	_go_to("start")
 
 
 func close() -> void:
 	active = false
-	visible = false
+	_show_box(false)
 	_thing = null
 	GameData.save_words()
+
+
+# The "WORD ADDED" label stays on screen, so only hide the other parts.
+func _show_box(value: bool) -> void:
+	$Root/Box.visible = value
+	portrait.visible = value
+	choices_box.visible = value
 
 
 func _go_to(part_name: String) -> void:
@@ -106,31 +115,12 @@ func _is_waiting_for_choice() -> bool:
 func _draw_words() -> void:
 	_clear(words_box)
 	for word in _words:
-		var column := VBoxContainer.new()
-		column.add_theme_constant_override("separation", 0)
-		column.alignment = BoxContainer.ALIGNMENT_END
-		if word.english != "":
-			column.tooltip_text = "%s  %s\n%s" % [word.hanzi, word.pinyin, word.english]
-
-		if show_pinyin:
-			var pinyin := _label(word.pinyin if word.pinyin != "" else " ", pinyin_size)
-			column.add_child(pinyin)
-
-		var hanzi := _label(word.hanzi + word.punct, hanzi_size)
+		var color := Color.TRANSPARENT   # transparent = normal text color
 		if word.is_new:
-			hanzi.add_theme_color_override("font_color", NEW_COLOR)
+			color = NEW_COLOR
 		elif word.grammar:
-			hanzi.add_theme_color_override("font_color", GRAMMAR_COLOR)
-		column.add_child(hanzi)
-		words_box.add_child(column)
-
-
-func _label(text: String, font_size: int) -> Label:
-	var label := Label.new()
-	label.text = text
-	label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	label.add_theme_font_size_override("font_size", font_size)
-	return label
+			color = GRAMMAR_COLOR
+		words_box.add_child(GameData.word_block(word, hanzi_size, pinyin_size, color))
 
 
 # Order: your choices, then Leave, then "say it in English" (always last).
@@ -144,28 +134,49 @@ func _draw_choices() -> void:
 	_choices.append([ASK_ENGLISH, "Can you say that again in English?", "english"])
 
 	for i in _choices.size():
-		var choice: Array = _choices[i]
-		var hanzi := ""
-		var pinyin := PackedStringArray()
-		if i == _choices.size() - 1:
-			hanzi = ASK_ENGLISH
-		else:
-			for word in GameData.split_sentence(choice[0]):
-				hanzi += word.hanzi + word.punct
-				pinyin.append(word.pinyin)
+		choices_box.add_child(_choice_button(i))
 
-		var text := "%d. %s" % [i + 1, hanzi]
-		if show_pinyin and not pinyin.is_empty():
-			text = " ".join(pinyin) + "\n" + text
-		if _english and choice.size() > 1:
-			text += "\n" + choice[1]
 
-		var button := Button.new()
-		button.text = text
-		button.focus_mode = Control.FOCUS_NONE
-		button.alignment = HORIZONTAL_ALIGNMENT_LEFT
-		button.pressed.connect(choose.bind(i))
-		choices_box.add_child(button)
+# A button with word blocks inside it (pinyin above every word).
+# The words are children of the button, so hovering shows the definition
+# and clicking a word still clicks the button.
+func _choice_button(index: int) -> Button:
+	var choice: Array = _choices[index]
+	var button := Button.new()
+	button.focus_mode = Control.FOCUS_NONE
+	button.pressed.connect(choose.bind(index))
+
+	var margin := MarginContainer.new()
+	margin.set_anchors_preset(Control.PRESET_FULL_RECT)
+	for side in ["left", "right"]:
+		margin.add_theme_constant_override("margin_" + side, 10)
+	for side in ["top", "bottom"]:
+		margin.add_theme_constant_override("margin_" + side, 2)
+	margin.mouse_filter = Control.MOUSE_FILTER_PASS
+	button.add_child(margin)
+	# The button grows to fit what is inside it.
+	margin.minimum_size_changed.connect(func():
+		button.custom_minimum_size = margin.get_combined_minimum_size())
+
+	var rows := VBoxContainer.new()
+	rows.add_theme_constant_override("separation", 0)
+	margin.add_child(rows)
+
+	var line := HFlowContainer.new()
+	line.add_theme_constant_override("h_separation", 6)
+	rows.add_child(line)
+
+	var number := GameData.make_label("%d." % (index + 1), choice_hanzi_size)
+	number.size_flags_vertical = Control.SIZE_SHRINK_END
+	line.add_child(number)
+	for word in GameData.split_sentence(choice[0]):
+		line.add_child(GameData.word_block(word, choice_hanzi_size, choice_pinyin_size))
+
+	if _english and choice.size() > 1:
+		var english := GameData.make_label(choice[1], choice_pinyin_size + 1)
+		english.horizontal_alignment = HORIZONTAL_ALIGNMENT_LEFT
+		rows.add_child(english)
+	return button
 
 
 func choose(index: int) -> void:
@@ -197,11 +208,7 @@ func advance() -> void:
 
 func _unhandled_input(event: InputEvent) -> void:
 	if event is InputEventKey and event.pressed and not event.echo:
-		if event.keycode == KEY_P:
-			show_pinyin = not show_pinyin
-			if active:
-				_redraw()
-		elif active and event.keycode >= KEY_1 and event.keycode <= KEY_9:
+		if active and event.keycode >= KEY_1 and event.keycode <= KEY_9:
 			choose(event.keycode - KEY_1)
 	if active and event.is_action_pressed("interact") and not event.is_echo():
 		advance()

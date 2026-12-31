@@ -1,11 +1,14 @@
 # AUTOLOAD "GameData"
 # 1. Loads the JSON files in res://data/
+# (also runs the clock and weather, and builds pinyin-over-hanzi blocks)
 # 2. Splits sentences into words
 # 3. Remembers which words the player has seen
 # 4. Checks your data when the game starts and reports typos
 extends Node
 
 signal word_added(word: String)
+signal pinyin_changed
+signal clock_changed
 
 const SAVE_PATH := "user://vocabulary.json"
 const PUNCTUATION := "，。！？、：；…“”‘’（）,.!?"
@@ -13,9 +16,24 @@ const PUNCTUATION := "，。！？、：；…“”‘’（）,.!?"
 var words: Dictionary = {}       # words.json
 var things: Dictionary = {}      # npcs.json + objects.json
 var discovered: Dictionary = {}  # the player's saved dictionary
+var calendar: Dictionary = {}    # calendar.json
+var categories: Dictionary = {}  # categories.json (dictionary tabs)
+
+var show_pinyin := true          # press P to toggle
+var clock_running := false       # the HUD turns this on
+var weekday := 0                 # 0 = Monday
+var month := 1
+var day := 1
+var hour := 7
+var minute := 0
+var weather := ""
+var temperature := 20
+var _seconds := 0.0
+var _weather_hours_left := 0
 
 
 func _ready() -> void:
+	get_tree().node_added.connect(_on_node_added)
 	words = _load_json("res://data/words.json")
 	things = _load_json("res://data/objects.json")
 	var npcs := _load_json("res://data/npcs.json")
@@ -26,7 +44,131 @@ func _ready() -> void:
 		things[id] = npcs[id]
 	if FileAccess.file_exists(SAVE_PATH):
 		discovered = _load_json(SAVE_PATH)
+	calendar = _load_json("res://data/calendar.json")
+	categories = _load_json("res://data/categories.json")
+	var start: Dictionary = calendar["start"]
+	weekday = int(start["weekday"])
+	month = int(start["month"])
+	day = int(start["day"])
+	hour = int(start["hour"])
+	minute = int(start["minute"])
+	_change_weather()
 	_check_data()
+
+
+func _process(delta: float) -> void:
+	if not clock_running:
+		return
+	_seconds += delta
+	var length: float = calendar["seconds_per_game_minute"]
+	while _seconds >= length:
+		_seconds -= length
+		advance_minute()
+
+
+func advance_minute() -> void:
+	minute += 1
+	if minute >= 60:
+		minute = 0
+		hour += 1
+		if hour >= 24:
+			hour = 0
+			_next_day()
+		_weather_hours_left -= 1
+		if _weather_hours_left <= 0:
+			_change_weather()
+	clock_changed.emit()
+
+
+func _next_day() -> void:
+	weekday = (weekday + 1) % 7
+	day += 1
+	var lengths := [31, 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31]
+	if day > lengths[month - 1]:
+		day = 1
+		month = month % 12 + 1
+
+
+# Random weather. "weight" = how likely, "months" = only in those months.
+func _change_weather() -> void:
+	var options: Array = []
+	for name in calendar["weather"]:
+		var info: Dictionary = calendar["weather"][name]
+		var months: Array = info.get("months", [])
+		if name != weather and (months.is_empty() or months.has(float(month))):
+			for i in int(info.get("weight", 1)):
+				options.append(name)
+	weather = options.pick_random()
+	var temps: Array = calendar["weather"][weather]["temp"]
+	temperature = randi_range(int(temps[0]), int(temps[1]))
+	var hours: Array = calendar["weather_change_hours"]
+	_weather_hours_left = randi_range(int(hours[0]), int(hours[1]))
+
+
+# 上午, 下午 ... for the current hour
+func day_period() -> String:
+	var result := ""
+	for entry in calendar["day_periods"]:
+		if hour >= int(entry[0]):
+			result = entry[1]
+	return result
+
+
+func _unhandled_input(event: InputEvent) -> void:
+	if event is InputEventKey and event.pressed and not event.echo and event.keycode == KEY_P:
+		show_pinyin = not show_pinyin
+		pinyin_changed.emit()
+
+
+func _notification(what: int) -> void:
+	if what == NOTIFICATION_WM_CLOSE_REQUEST:
+		save_words()
+
+
+# ONE word: pinyin centered right above its character(s), punctuation after.
+# Used by the dialogue, the choices and the clock.
+func word_block(word: Dictionary, big: int, small: int, color := Color.TRANSPARENT) -> Control:
+	var block := HBoxContainer.new()
+	block.add_theme_constant_override("separation", 0)
+
+	var column := VBoxContainer.new()
+	column.add_theme_constant_override("separation", 0)
+	if word.english != "":
+		add_definition(column, word.hanzi, word.pinyin, word.english)
+	if show_pinyin:
+		column.add_child(make_label(word.pinyin if word.pinyin != "" else " ", small))
+	var hanzi := make_label(word.hanzi, big)
+	if color != Color.TRANSPARENT:   # transparent = normal text color
+		hanzi.add_theme_color_override("font_color", color)
+	column.add_child(hanzi)
+	block.add_child(column)
+
+	if word.punct != "":
+		var punct := make_label(word.punct, big)
+		punct.size_flags_vertical = Control.SIZE_SHRINK_END
+		block.add_child(punct)
+	return block
+
+
+# Hovering this control shows a pop-up definition and a hand cursor.
+func add_definition(control: Control, hanzi: String, pinyin: String, english: String) -> void:
+	control.tooltip_text = "%s  %s\n%s" % [hanzi, pinyin, english]
+	control.mouse_filter = Control.MOUSE_FILTER_PASS   # clicks still go through
+	control.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
+
+
+# Every button and tab in the game gets the hand cursor automatically.
+func _on_node_added(node: Node) -> void:
+	if node is TabBar or (node is BaseButton and not node.disabled):
+		node.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
+
+
+func make_label(text: String, font_size: int) -> Label:
+	var label := Label.new()
+	label.text = text
+	label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	label.add_theme_font_size_override("font_size", font_size)
+	return label
 
 
 func _load_json(path: String) -> Dictionary:
@@ -65,7 +207,8 @@ func split_sentence(sentence: String) -> Array:
 
 # Call once each time the player reads a word.
 # Returns true if this is the first time ever.
-func see_word(id: String, found_at: String) -> bool:
+# quiet = no "WORD ADDED" popup (used by the clock).
+func see_word(id: String, found_at: String, quiet := false) -> bool:
 	if not words.has(id):
 		return false
 	var is_new := not discovered.has(id)
@@ -73,7 +216,7 @@ func see_word(id: String, found_at: String) -> bool:
 		discovered[id] = {"found_at": found_at, "times_seen": 0,
 			"recognized": false, "practiced": false}
 	discovered[id]["times_seen"] = int(discovered[id].get("times_seen", 0)) + 1
-	if is_new:
+	if is_new and not quiet:
 		word_added.emit(id.get_slice("#", 0))
 	return is_new
 
@@ -84,6 +227,12 @@ func save_words() -> void:
 
 
 func _check_data() -> void:
+	for name in calendar["weather"]:
+		_check_words(name, "calendar.json")
+	for name in calendar["weekdays"]:
+		_check_words(name, "calendar.json")
+	for entry in calendar["day_periods"]:
+		_check_words(entry[1], "calendar.json")
 	for id in things:
 		var thing: Dictionary = things[id]
 		var dialogue: Dictionary = thing.get("dialogue", {})
