@@ -106,6 +106,30 @@ func rebuild() -> void:
 		set_color(c, "TabContainer", button_text)
 
 
+	# Volume sliders (Settings)
+	set_stylebox("slider", "HSlider", _box(button_base, button_border, 2, 5, 6))
+	for part in ["grabber_area", "grabber_area_highlight"]:
+		set_stylebox(part, "HSlider", _box(jade_accent, button_border, 2, 5, 6))
+	set_icon("grabber", "HSlider", _knob(panel))
+	set_icon("grabber_highlight", "HSlider", _knob(button_hover))
+
+
+# A round slider handle.
+func _knob(fill: Color) -> GradientTexture2D:
+	var gradient := Gradient.new()
+	gradient.interpolation_mode = Gradient.GRADIENT_INTERPOLATE_CONSTANT
+	gradient.offsets = PackedFloat32Array([0.0, 0.68, 0.96])
+	gradient.colors = PackedColorArray([fill, button_border, Color(button_border, 0.0)])
+	var texture := GradientTexture2D.new()
+	texture.gradient = gradient
+	texture.width = 24
+	texture.height = 24
+	texture.fill = GradientTexture2D.FILL_RADIAL
+	texture.fill_from = Vector2(0.5, 0.5)
+	texture.fill_to = Vector2(1.0, 0.5)
+	return texture
+
+
 func _buttons(type: String, base: Color, edge: Color, hover: Color, pressed: Color) -> void:
 	set_stylebox("normal", type, _box(base, edge, border_width, 8))
 	set_stylebox("hover", type, _box(hover, edge, border_width, 8))

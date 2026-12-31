@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://c78hb6fyhedk0" path="res://scripts/dialogue.gd" id="1"]
 [ext_resource type="FontFile" uid="uid://1g5sudkrkwb" path="res://assets/fonts/NotoSansSC-Regular.ttf" id="2_65ue4"]
+[ext_resource type="Texture2D" path="res://assets/ui/speaker.svg" id="3_spk"]
 
 [node name="Dialogue" type="CanvasLayer" unique_id=338540403]
 layer = 10
@@ -81,7 +82,7 @@ grow_vertical = 0
 layout_mode = 2
 theme_override_constants/margin_left = 16
 theme_override_constants/margin_top = 10
-theme_override_constants/margin_right = 16
+theme_override_constants/margin_right = 60
 theme_override_constants/margin_bottom = 10
 
 [node name="Layout" type="VBoxContainer" parent="Root/Box/Margin" unique_id=92083171]
@@ -118,3 +119,15 @@ layout_mode = 2
 theme_override_fonts/font = ExtResource("2_65ue4")
 text = "按 E 继续"
 horizontal_alignment = 2
+
+[node name="Replay" type="Button" parent="Root/Box"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(40, 40)
+layout_mode = 2
+size_flags_horizontal = 8
+size_flags_vertical = 0
+focus_mode = 0
+mouse_default_cursor_shape = 2
+icon = ExtResource("3_spk")
+icon_alignment = 1
+expand_icon = true

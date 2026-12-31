@@ -1,0 +1,16 @@
+[gd_scene format=3 uid="uid://bvtjt863q2qxe"]
+
+[ext_resource type="Script" uid="uid://clnk8kas35ygs" path="res://scripts/audio_manager.gd" id="1_quf2c"]
+
+[node name="AudioManager" type="Node" unique_id=822066970]
+process_mode = 3
+script = ExtResource("1_quf2c")
+
+[node name="Music" type="AudioStreamPlayer" parent="." unique_id=737832038]
+bus = &"Music"
+
+[node name="Hover" type="AudioStreamPlayer" parent="." unique_id=91057985]
+bus = &"SFX"
+
+[node name="Click" type="AudioStreamPlayer" parent="." unique_id=1735969577]
+bus = &"SFX"

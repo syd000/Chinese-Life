@@ -3,6 +3,7 @@
 [ext_resource type="Script" uid="uid://bigy1t46a2l3s" path="res://scripts/hud.gd" id="1"]
 [ext_resource type="Texture2D" uid="uid://bll3vkaiboyob" path="res://assets/ui/icon.svg" id="2"]
 [ext_resource type="PackedScene" path="res://scenes/ui/dictionary.tscn" id="3"]
+[ext_resource type="PackedScene" path="res://scenes/ui/settings.tscn" id="4"]
 
 [node name="HUD" type="CanvasLayer" unique_id=2035576873]
 process_mode = 3
@@ -128,8 +129,19 @@ layout_mode = 2
 theme_override_font_sizes/font_size = 22
 text = "继续  Resume"
 
+[node name="SettingsButton" type="Button" parent="Root/PauseMenu/Center/Panel/Buttons"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_font_sizes/font_size = 22
+text = "设置  Settings"
+
 [node name="ToMenu" type="Button" parent="Root/PauseMenu/Center/Panel/Buttons" unique_id=750882695]
 unique_name_in_owner = true
 layout_mode = 2
 theme_override_font_sizes/font_size = 22
 text = "回到主菜单  Main menu"
+
+[node name="Settings" parent="Root" instance=ExtResource("4")]
+unique_name_in_owner = true
+visible = false
+layout_mode = 1

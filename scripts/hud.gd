@@ -17,6 +17,7 @@ func _ready() -> void:
 	dictionary.closed.connect(_close_dictionary)
 	%Resume.pressed.connect(_set_paused.bind(false))
 	%ToMenu.pressed.connect(_to_menu)
+	%SettingsButton.pressed.connect(%Settings.open)
 	GameData.clock_changed.connect(_draw_clock)
 	GameData.pinyin_changed.connect(_draw_clock)
 	GameData.clock_running = true
