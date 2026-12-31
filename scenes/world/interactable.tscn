@@ -1,0 +1,28 @@
+[gd_scene format=3 uid="uid://b36v67sqbb7fc"]
+
+[ext_resource type="Script" uid="uid://hney4lvtuh4k" path="res://scripts/interactable.gd" id="1"]
+[ext_resource type="Texture2D" uid="uid://bll3vkaiboyob" path="res://assets/ui/icon.svg" id="2"]
+[ext_resource type="FontFile" uid="uid://1g5sudkrkwb" path="res://assets/fonts/NotoSansSC-Regular.ttf" id="3_7485i"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_umwmw"]
+
+[node name="Interactable" type="CharacterBody2D" unique_id=1525099289]
+motion_mode = 1
+script = ExtResource("1")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1203140303]
+scale = Vector2(0.25, 0.25)
+texture = ExtResource("2")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=840323724]
+shape = SubResource("CircleShape2D_umwmw")
+
+[node name="Prompt" type="Label" parent="." unique_id=823769980]
+z_index = 10
+offset_left = -15.0
+offset_top = -44.0
+offset_right = 15.0
+offset_bottom = -18.0
+theme_override_fonts/font = ExtResource("3_7485i")
+text = "E"
+horizontal_alignment = 1

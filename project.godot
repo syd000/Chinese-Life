@@ -17,9 +17,8 @@ config/icon="res://icon.svg"
 
 [autoload]
 
-ContentDB="*uid://n4xquixbfwpt"
-Vocabulary="*uid://bnrtw0hu7o2y"
-DialogueManager="*uid://c7cuc3i43ryjk"
+Dialogue="*uid://bp2in1nb57cks"
+GameData="*uid://cenupdkq3jjkk"
 
 [display]
 

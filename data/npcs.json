@@ -1,23 +1,45 @@
-
 {
   "mom": {
-	"id": "mom",
 	"name": "妈妈",
-	"relationship": "mother",
 	"sprite": "res://assets/characters/mom.png",
 	"emotion": "happy",
-	"intro_dialogue": "mom_intro",
-	"dialogue": "mom_talk",
-	"quests": []
+	"wander": 0,
+	"dialogue": {
+	  "start": {
+		"say": [["这是 我的 妈妈。", "This is my mother."]],
+		"choices": [["和 她 说话", "Talk to her", "talk"]]
+	  },
+	  "talk": {
+		"say": [["你 今天 想 吃 什么？", "What do you want to eat today?"]],
+		"choices": [
+		  ["我 想 吃 面条。", "I want to eat noodles.", "okay"],
+		  ["我 想 吃 米饭。", "I want to eat rice.", "okay"],
+		  ["我 不 知道。", "I don't know.", "unsure"]
+		]
+	  },
+	  "okay":   { "say": [["好的！", "Okay!"]] },
+	  "unsure": { "say": [["没关系。", "That's okay."]] }
+	}
   },
+
   "dad": {
-	"id": "dad",
 	"name": "爸爸",
-	"relationship": "father",
 	"sprite": "res://assets/characters/dad.png",
 	"emotion": "happy",
-	"intro_dialogue": "dad_intro",
-	"dialogue": "dad_talk",
-	"quests": []
+	"wander": 40,
+	"dialogue": {
+	  "start": {
+		"say": [["这是 我的 爸爸。", "This is my father."]],
+		"choices": [["和 他 说话", "Talk to him", "talk"]]
+	  },
+	  "talk": {
+		"say": [["你 想 帮忙 吗？", "Do you want to help?"]],
+		"choices": [
+		  ["好的！", "Okay!", "yes"],
+		  ["不 了。", "No thanks.", ""]
+		]
+	  },
+	  "yes": { "say": [["我们 去 花园。", "Let's go to the garden."]] }
+	}
   }
 }

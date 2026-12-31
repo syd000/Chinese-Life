@@ -1,0 +1,32 @@
+{
+  "refrigerator": {
+	"name": "冰箱",
+	"items": ["egg", "milk", "apple"],
+	"dialogue": {
+	  "start": {
+		"say": [["这是 冰箱。", "This is a refrigerator."]],
+		"choices": [
+		  ["打开 冰箱", "Open the refrigerator", "open"],
+		  ["看看 里面", "Look inside", "inside"]
+		]
+	  },
+	  "open":   { "say": [["我 打开 冰箱。", "I open the refrigerator."]] },
+	  "inside": { "say": [["里面 有 鸡蛋 和 牛奶。", "There are eggs and milk inside."]] }
+	}
+  },
+
+  "television": {
+	"name": "电视",
+	"dialogue": { "start": { "say": [["这是 电视。", "This is a television."]] } }
+  },
+
+  "sofa": {
+	"name": "沙发",
+	"dialogue": { "start": { "say": [["这是 沙发。", "This is a sofa."]] } }
+  },
+
+  "bicycle": {
+	"name": "自行车",
+	"dialogue": { "start": { "say": [["这是 自行车。", "This is a bicycle."]] } }
+  }
+}
