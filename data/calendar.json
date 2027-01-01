@@ -5,18 +5,18 @@
   "weekdays": ["星期一", "星期二", "星期三", "星期四", "星期五", "星期六", "星期日"],
   "day_periods": [[0, "凌晨"], [5, "早上"], [9, "上午"], [12, "中午"], [13, "下午"], [18, "晚上"]],
 
-  "day_icon": "res://assets/ui/icon.svg",
-  "night_icon": "res://assets/ui/icon.svg",
+  "day_icon": "res://assets/ui/sun.png",
+  "night_icon": "res://assets/ui/moon.png",
   "night_from": 18,
   "night_until": 6,
 
   "weather_change_hours": [2, 5],
   "weather": {
-	"晴天": { "weight": 5, "temp": [18, 32], "icon": "res://assets/ui/icon.svg" },
-	"多云": { "weight": 3, "temp": [15, 27], "icon": "res://assets/ui/icon.svg" },
-	"阴天": { "weight": 2, "temp": [10, 22], "icon": "res://assets/ui/icon.svg" },
-	"下雨": { "weight": 2, "temp": [8, 20], "icon": "res://assets/ui/icon.svg" },
-	"刮风": { "weight": 1, "temp": [5, 20], "icon": "res://assets/ui/icon.svg" },
-	"下雪": { "weight": 2, "temp": [-8, 1], "months": [12, 1, 2], "icon": "res://assets/ui/icon.svg" }
+	"晴天": { "weight": 5, "temp": [18, 32], "icon": "res://assets/ui/sunny.png" },
+	"多云": { "weight": 3, "temp": [15, 27], "icon": "res://assets/ui/cloudy.png" },
+	"阴天": { "weight": 2, "temp": [10, 22], "icon": "res://assets/ui/overcast.png" },
+	"下雨": { "weight": 2, "temp": [8, 20], "icon": "res://assets/ui/rainy.png" },
+	"刮风": { "weight": 1, "temp": [5, 20], "icon": "res://assets/ui/windy.png" },
+	"下雪": { "weight": 2, "temp": [-8, 1], "months": [12, 1, 2], "icon": "res://assets/ui/snowy.png" }
   }
 }

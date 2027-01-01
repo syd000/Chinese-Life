@@ -3,7 +3,7 @@
 	"name": "妈妈",
 	"sprite": "res://assets/characters/mom.png",
 	"emotion": "happy",
-	"wander": 0,
+	"wander": 10,
 	"dialogue": {
 	  "start": {
 		"say": [["这是 我的 妈妈。", "This is my mother."]],

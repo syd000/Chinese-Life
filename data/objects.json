@@ -1,6 +1,7 @@
 {
   "refrigerator": {
 	"name": "冰箱",
+	"sprite": "res://assets/objects/tv.png",
 	"items": ["egg", "milk", "apple"],
 	"dialogue": {
 	  "start": {
@@ -17,16 +18,19 @@
 
   "television": {
 	"name": "电视",
+	"sprite": "res://assets/objects/tv.png",
 	"dialogue": { "start": { "say": [["这是 电视。", "This is a television."]] } }
   },
 
   "sofa": {
 	"name": "沙发",
+	"sprite": "res://assets/objects/tv.png",
 	"dialogue": { "start": { "say": [["这是 沙发。", "This is a sofa."]] } }
   },
 
   "bicycle": {
 	"name": "自行车",
+	"sprite": "res://assets/objects/tv.png",
 	"dialogue": { "start": { "say": [["这是 自行车。", "This is a bicycle."]] } }
   }
 }

@@ -73,6 +73,16 @@ func _card(id: String) -> Button:
 	var info: Dictionary = GameData.words[id]
 	card.text = "%s\n%s\n%s" % [info.get("py", ""), id.get_slice("#", 0), info.get("en", "")]
 	card.pressed.connect(_show_detail.bind(id))
+	
+	var replay := Button.new()
+	replay.icon = preload("res://assets/ui/speaker.svg")
+	replay.custom_minimum_size = Vector2(24, 24)
+	replay.expand_icon = true
+	replay.set_anchors_preset(Control.PRESET_BOTTOM_RIGHT)
+	replay.position = Vector2(-28, -28)
+	replay.pressed.connect(func(): AudioManager.speak(id.get_slice("#", 0)))
+	card.add_child(replay)
+	
 	return card
 
 
