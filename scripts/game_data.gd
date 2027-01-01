@@ -11,6 +11,7 @@ signal pinyin_changed
 signal clock_changed
 
 const SAVE_PATH := "user://vocabulary.json"
+const RESET_VOCAB_ON_START := true
 const PUNCTUATION := "，。！？、：；…“”‘’（）,.!?"
 
 var words: Dictionary = {}       # words.json
@@ -28,6 +29,8 @@ var hour := 7
 var minute := 0
 var weather := ""
 var temperature := 20
+var quest_item := ""            # item id Mom asked for, "" = no quest
+var has_quest_item := false
 var _seconds := 0.0
 var _weather_hours_left := 0
 
@@ -42,7 +45,9 @@ func _ready() -> void:
 		if things.has(id):
 			push_warning("'%s' is in both npcs.json and objects.json" % id)
 		things[id] = npcs[id]
-	if FileAccess.file_exists(SAVE_PATH):
+	if RESET_VOCAB_ON_START:
+		reset_vocabulary()
+	elif FileAccess.file_exists(SAVE_PATH):
 		discovered = _load_json(SAVE_PATH)
 	calendar = _load_json("res://data/calendar.json")
 	categories = _load_json("res://data/categories.json")
@@ -54,6 +59,22 @@ func _ready() -> void:
 	minute = int(start["minute"])
 	_change_weather()
 	_check_data()
+
+
+func start_quest(item_id: String) -> void:
+	if quest_item != item_id:
+		quest_item = item_id
+		has_quest_item = false
+
+
+func finish_quest() -> void:
+	quest_item = ""
+	has_quest_item = false
+
+
+func reset_vocabulary() -> void:
+	discovered.clear()
+	save_words()
 
 
 func _process(delta: float) -> void:
@@ -235,6 +256,9 @@ func _check_data() -> void:
 	for id in things:
 		var thing: Dictionary = things[id]
 		var dialogue: Dictionary = thing.get("dialogue", {})
+		for item_id in thing.get("items", []):
+			if not things.has(item_id):
+				push_warning("%s: item \"%s\" is not in objects.json" % [id, item_id])
 		if not dialogue.has("start"):
 			push_warning("%s: dialogue needs a \"start\" part" % id)
 		for path in [thing.get("sprite", "")] + thing.get("emotions", {}).values():
@@ -243,10 +267,15 @@ func _check_data() -> void:
 		for part_name in dialogue:
 			var part: Dictionary = dialogue[part_name]
 			var where := "%s > %s" % [id, part_name]
-			if part.get("say", []).is_empty():
+			if part.has("start_quest") and not things.has(part["start_quest"]):
+				push_warning(where + ": start_quest item does not exist")
+			if part.get("say", []).is_empty() and not part.has("open"):
 				push_warning(where + ": \"say\" is empty")
 			for line in part.get("say", []):
 				_check_words(line[0], where)
+			for option in part.get("random_say", []):
+				for line in option:
+					_check_words(line[0], where)
 			for choice in part.get("choices", []):
 				_check_words(choice[0], where)
 				if choice.size() > 2 and choice[2] != "" and not dialogue.has(choice[2]):

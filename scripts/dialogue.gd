@@ -7,6 +7,8 @@ extends CanvasLayer
 
 const LEAVE := ["离开", "Leave", ""]
 const ASK_ENGLISH := "你 可以 用 英语 再 说 一遍 吗？"
+const FRIDGE_SCENE := preload("res://scenes/ui/fridge.tscn")
+const PAGE_SIZE := 4
 
 @export var hanzi_size := 28
 @export var pinyin_size := 15
@@ -36,6 +38,9 @@ var _english := false
 var _choices: Array = []
 var _words: Array = []    # words of the line on screen
 var _toast: Tween
+var _fridge: Control
+var _page := 0               # fridge page on screen
+var _last_random := {}       # "television/start" -> last random_say index
 
 var _typed := 0.0             # characters revealed so far
 var _length := 0              # characters in the line
@@ -54,6 +59,13 @@ func _ready() -> void:
 	GameData.word_added.connect(_on_word_added)
 	AudioManager.speech_finished.connect(_on_speech_finished)
 	replay_button.pressed.connect(replay)
+	_fridge = FRIDGE_SCENE.instantiate()
+	_fridge.visible = false
+	$Root.add_child(_fridge)
+	$Root.move_child(_fridge, 0)
+	_fridge.item_selected.connect(_select_item)
+	_fridge.page_selected.connect(_show_page)
+	_fridge.closed.connect(close)
 
 
 func open(thing: Node) -> void:
@@ -71,6 +83,7 @@ func close() -> void:
 	_utterance = 0
 	AudioManager.stop_speaking()
 	_show_box(false)
+	_fridge.visible = false
 	_thing = null
 	GameData.save_words()
 
@@ -83,14 +96,107 @@ func _show_box(value: bool) -> void:
 
 
 func _go_to(part_name: String) -> void:
-	_part = _thing.data["dialogue"].get(part_name, {})
-	if _part.get("say", []).is_empty():
+	var part: Dictionary = _thing.data["dialogue"].get(part_name, {})
+	if part.get("open", "") == "fridge":
+		_show_page(0)
+		return
+	if part.has("random_say"):
+		part = part.duplicate()
+		part["say"] = _pick_random(part["random_say"], "%s/%s" % [_thing.id, part_name])
+	if part.get("say", []).is_empty():
 		close()
 		return
+	if part.has("start_quest"):
+		GameData.start_quest(part["start_quest"])
+	if part.get("finish_quest", false):
+		GameData.finish_quest()
+	_show_part(part)
+
+
+func _show_part(part: Dictionary) -> void:
+	_part = part
 	if _part.has("emotion"):
 		_thing.set_emotion(_part["emotion"])
 	_line = 0
 	_start_line()
+
+
+# A random entry, never the same one twice in a row.
+func _pick_random(options: Array, key: String) -> Array:
+	if options.is_empty():
+		return []
+	var indexes := range(options.size())
+	if options.size() > 1:
+		indexes.erase(_last_random.get(key, -1))
+	var index: int = indexes.pick_random()
+	_last_random[key] = index
+	return options[index]
+
+
+# ---------- Refrigerator ----------
+
+# The picture and grid are in fridge.tscn. The sentence and the choices use the
+# normal dialogue box.
+func _show_page(page: int) -> void:
+	if not active:
+		return
+	var ids: Array = _thing.data.get("items", []).filter(func(id): return GameData.things.has(id))
+	var pages := maxi(1, ceili(ids.size() / float(PAGE_SIZE)))
+	_page = clampi(page, 0, pages - 1)
+	var shown := ids.slice(_page * PAGE_SIZE, (_page + 1) * PAGE_SIZE)
+	_fridge.show_page(_thing.data, shown, _page, pages)
+
+	var hanzi: Array = []
+	var english: Array = []
+	var choices: Array = []
+	for id in shown:
+		var item: Dictionary = GameData.things[id]
+		hanzi.append(item["name"])
+		english.append(item.get("list_en", _english_name(id)))
+		choices.append([item["name"], _english_name(id).capitalize(), "@item:" + id])
+	if _page > 0:
+		choices.append(["上一页", "Previous", "@page:%d" % (_page - 1)])
+	if _page < pages - 1:
+		choices.append(["下一页", "Next", "@page:%d" % (_page + 1)])
+
+	var line := ["里面 没有 东西。", "There is nothing inside."]
+	if not shown.is_empty():
+		line = ["我 看见： %s。" % _join(hanzi, "、 ", " 和 ", " 和 "),
+				"I see: %s." % _join(english, ", ", " and ", ", and ")]
+	_show_part({"say": [line], "choices": choices, "columns": 2})
+
+
+# Used by both the sprite grid and the dialogue choices.
+func _select_item(id: String) -> void:
+	if not active or not GameData.things.has(id):
+		return
+	var item: Dictionary = GameData.things[id]
+	var word: String = item["name"]
+	GameData.see_word(word, _thing.id)
+	var say: Array = [["这是 %s。" % word, "This is: %s." % _english_name(id)]]
+	say = item.get("dialogue", {}).get("start", {}).get("say", say).duplicate()
+	if id == GameData.quest_item:
+		GameData.has_quest_item = true
+		say = [["我 拿 了 %s。 去 给 妈妈 吧。" % word,
+				"I took the %s. Time to give it to Mom." % _english_name(id)]]
+	elif GameData.quest_item != "" and not GameData.has_quest_item:
+		var wanted: String = GameData.things[GameData.quest_item]["name"]
+		say.append(["妈妈 要 %s。" % wanted,
+				"Mom wants the %s." % _english_name(GameData.quest_item)])
+	_show_part({"say": say, "choices": [["返回 冰箱", "Back to the fridge", "@back"]]})
+
+
+func _english_name(id: String) -> String:
+	var word: String = GameData.things[id]["name"]
+	return String(GameData.words.get(word, {}).get("en", id)).to_lower()
+
+
+# ["a","b","c"] -> "a, b, and c"
+func _join(list: Array, comma: String, pair: String, last: String) -> String:
+	if list.size() < 2:
+		return "".join(list)
+	var head := comma.join(list.slice(0, -1))
+	return head + (pair if list.size() == 2 else last) + str(list[-1])
 
 
 # Runs once per new line: this is where words are counted as seen.
@@ -197,6 +303,8 @@ func _redraw() -> void:
 	portrait.visible = is_npc
 	portrait.texture = _thing.current_texture()
 
+	if _fridge.visible:
+		_fridge.redraw()
 	_draw_words()
 	_apply_typing()
 	replay_button.disabled = not AudioManager.can_speak()
@@ -227,7 +335,13 @@ func _is_last_line() -> bool:
 
 
 func _is_waiting_for_choice() -> bool:
-	return _is_last_line() and not _part.get("choices", []).is_empty()
+	return _is_last_line() and not _available_choices().is_empty()
+
+
+# A 4th value "has_item" hides a choice until you carry the quest item.
+func _available_choices() -> Array:
+	return _part.get("choices", []).filter(func(choice):
+		return choice.size() < 4 or choice[3] != "has_item" or GameData.has_quest_item)
 
 
 func _draw_words() -> void:
@@ -247,14 +361,28 @@ func _draw_choices() -> void:
 	# Buttons are only created once ready, so they can't be clicked or hovered early.
 	if not _choices_ready:
 		return
+	var in_grid := 0   # how many choices go in columns (fridge only)
 	if _is_waiting_for_choice():
-		_choices = _part["choices"].duplicate()
+		_choices = _available_choices()
+		if _part.has("columns"):
+			in_grid = _choices.size()
 		if not _choices.any(func(c): return c[0] == LEAVE[0]):
 			_choices.append(LEAVE)
 	_choices.append([ASK_ENGLISH, "Can you say that again in English?", "english"])
 
+	var grid: GridContainer = null
+	if in_grid > 0:
+		grid = GridContainer.new()
+		grid.columns = int(_part["columns"])
+		choices_box.add_child(grid)
+
 	for i in _choices.size():
-		choices_box.add_child(_choice_button(i))
+		var button := _choice_button(i)
+		if i < in_grid:
+			button.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+			grid.add_child(button)
+		else:
+			choices_box.add_child(button)
 
 
 # A button with word blocks inside it (pinyin above every word).
@@ -315,6 +443,12 @@ func choose(index: int) -> void:
 	var next: String = choice[2] if choice.size() > 2 else ""
 	if next == "":
 		close()
+	elif next.begins_with("@item:"):
+		_select_item(next.trim_prefix("@item:"))
+	elif next.begins_with("@page:"):
+		_show_page(int(next.trim_prefix("@page:")))
+	elif next == "@back":
+		_show_page(_page)
 	else:
 		_go_to(next)
 

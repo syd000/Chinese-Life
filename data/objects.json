@@ -1,36 +1,436 @@
 {
   "refrigerator": {
 	"name": "冰箱",
-	"sprite": "res://assets/objects/tv.png",
-	"items": ["egg", "milk", "apple"],
+	"sprite": "res://assets/objects/refrigerator.png",
+	"open_image": "res://assets/objects/refrigerator_open.png",
+	"items": ["egg", "milk", "apple", "banana", "grapes", "carrot", "cucumber", "tofu", "cheese", "bread", "water", "juice"],
 	"dialogue": {
 	  "start": {
 		"say": [["这是 冰箱。", "This is a refrigerator."]],
 		"choices": [
-		  ["打开 冰箱", "Open the refrigerator", "open"],
+		  ["打开 冰箱", "Open the refrigerator", "inside"],
 		  ["看看 里面", "Look inside", "inside"]
 		]
 	  },
-	  "open":   { "say": [["我 打开 冰箱。", "I open the refrigerator."]] },
-	  "inside": { "say": [["里面 有 鸡蛋 和 牛奶。", "There are eggs and milk inside."]] }
+	  "inside": {
+		"open": "fridge"
+	  }
 	}
   },
-
   "television": {
 	"name": "电视",
 	"sprite": "res://assets/objects/tv.png",
-	"dialogue": { "start": { "say": [["这是 电视。", "This is a television."]] } }
+	"dialogue": {
+	  "start": {
+		"say": [
+		  ["这是 电视。", "This is a TV."],
+		  ["现在 在 播 体育 节目。", "It is showing sports."]
+		],
+		"random_say": [
+		  [
+			["这是 电视。", "This is a TV."],
+			["现在 在 播 体育 节目。", "It is showing sports."]
+		  ],
+		  [
+			["这是 电视。", "This is a TV."],
+			["现在 在 播 天气 预报。", "It is showing the weather."]
+		  ],
+		  [
+			["这是 电视。", "This is a TV."],
+			["现在 在 播 电影。", "It is showing a movie."]
+		  ]
+		]
+	  }
+	}
   },
-
   "sofa": {
 	"name": "沙发",
-	"sprite": "res://assets/objects/tv.png",
-	"dialogue": { "start": { "say": [["这是 沙发。", "This is a sofa."]] } }
+	"sprite": "res://assets/objects/sofa.png",
+	"dialogue": {
+	  "start": {
+		"say": [["这是 沙发。", "This is a sofa."]]
+	  }
+	}
   },
-
   "bicycle": {
 	"name": "自行车",
-	"sprite": "res://assets/objects/tv.png",
-	"dialogue": { "start": { "say": [["这是 自行车。", "This is a bicycle."]] } }
+	"sprite": "res://assets/objects/bicycle.png",
+	"dialogue": {
+	  "start": {
+		"say": [["这是 自行车。", "This is a bicycle."]]
+	  }
+	}
+  },
+  "table": {
+	"name": "桌子",
+	"sprite": "res://assets/objects/table.png",
+	"dialogue": {
+	  "start": {
+		"say": [
+		  ["这是 桌子。", "This is a table."],
+		  ["我们 在 这里 吃饭。", "We eat here."]
+		]
+	  }
+	}
+  },
+  "chair": {
+	"name": "椅子",
+	"sprite": "res://assets/objects/chair.png",
+	"dialogue": {
+	  "start": {
+		"say": [
+		  ["这是 椅子。", "This is a chair."],
+		  ["我 可以 坐 这里。", "I can sit here."]
+		]
+	  }
+	}
+  },
+  "bed": {
+	"name": "床",
+	"sprite": "res://assets/objects/bed.png",
+	"dialogue": {
+	  "start": {
+		"say": [
+		  ["这是 床。", "This is a bed."],
+		  ["我 晚上 在 这里 睡觉。", "I sleep here at night."]
+		]
+	  }
+	}
+  },
+  "wardrobe": {
+	"name": "衣柜",
+	"sprite": "res://assets/objects/wardrobe.png",
+	"dialogue": {
+	  "start": {
+		"say": [
+		  ["这是 衣柜。", "This is a wardrobe."],
+		  ["里面 有 我的 衣服。", "My clothes are inside."]
+		]
+	  }
+	}
+  },
+  "bookshelf": {
+	"name": "书架",
+	"sprite": "res://assets/objects/bookshelf.png",
+	"dialogue": {
+	  "start": {
+		"say": [
+		  ["这是 书架。", "This is a bookshelf."],
+		  ["上面 有 很多 书。", "There are many books on it."]
+		]
+	  }
+	}
+  },
+  "desk_lamp": {
+	"name": "台灯",
+	"sprite": "res://assets/objects/desk_lamp.png",
+	"dialogue": {
+	  "start": {
+		"say": [
+		  ["这是 台灯。", "This is a desk lamp."],
+		  ["晚上 我 开 台灯。", "I turn on the lamp at night."]
+		]
+	  }
+	}
+  },
+  "door": {
+	"name": "门",
+	"sprite": "res://assets/objects/door.png",
+	"dialogue": {
+	  "start": {
+		"say": [
+		  ["这是 门。", "This is a door."],
+		  ["我 可以 开 门。", "I can open the door."]
+		]
+	  }
+	}
+  },
+  "window": {
+	"name": "窗户",
+	"sprite": "res://assets/objects/window.png",
+	"dialogue": {
+	  "start": {
+		"say": [
+		  ["这是 窗户。", "This is a window."],
+		  ["外面 的 天气 很 好。", "The weather outside is nice."]
+		]
+	  }
+	}
+  },
+  "stove": {
+	"name": "炉子",
+	"sprite": "res://assets/objects/stove.png",
+	"dialogue": {
+	  "start": {
+		"say": [
+		  ["这是 炉子。", "This is a stove."],
+		  ["妈妈 用 它 做饭。", "Mom uses it to cook."]
+		]
+	  }
+	}
+  },
+  "microwave": {
+	"name": "微波炉",
+	"sprite": "res://assets/objects/microwave.png",
+	"dialogue": {
+	  "start": {
+		"say": [
+		  ["这是 微波炉。", "This is a microwave."],
+		  ["它 可以 加热 食物。", "It can heat food."]
+		]
+	  }
+	}
+  },
+  "sink": {
+	"name": "水池",
+	"sprite": "res://assets/objects/sink.png",
+	"dialogue": {
+	  "start": {
+		"say": [
+		  ["这是 水池。", "This is a sink."],
+		  ["我 在 这里 洗 手。", "I wash my hands here."]
+		]
+	  }
+	}
+  },
+  "cup": {
+	"name": "杯子",
+	"sprite": "res://assets/objects/cup.png",
+	"dialogue": {
+	  "start": {
+		"say": [
+		  ["这是 杯子。", "This is a cup."],
+		  ["我 用 杯子 喝 水。", "I drink water with a cup."]
+		]
+	  }
+	}
+  },
+  "bowl": {
+	"name": "碗",
+	"sprite": "res://assets/objects/bowl.png",
+	"dialogue": {
+	  "start": {
+		"say": [
+		  ["这是 碗。", "This is a bowl."],
+		  ["我 用 碗 吃 米饭。", "I eat rice from a bowl."]
+		]
+	  }
+	}
+  },
+  "plate": {
+	"name": "盘子",
+	"sprite": "res://assets/objects/plate.png",
+	"dialogue": {
+	  "start": {
+		"say": [
+		  ["这是 盘子。", "This is a plate."],
+		  ["盘子 很 干净。", "The plate is very clean."]
+		]
+	  }
+	}
+  },
+  "chopsticks": {
+	"name": "筷子",
+	"sprite": "res://assets/objects/chopsticks.png",
+	"dialogue": {
+	  "start": {
+		"say": [
+		  ["这是 筷子。", "This is a pair of chopsticks."],
+		  ["我 会 用 筷子。", "I know how to use chopsticks."]
+		]
+	  }
+	}
+  },
+  "spoon": {
+	"name": "勺子",
+	"sprite": "res://assets/objects/spoon.png",
+	"dialogue": {
+	  "start": {
+		"say": [
+		  ["这是 勺子。", "This is a spoon."],
+		  ["我 用 勺子 喝 汤。", "I eat soup with a spoon."]
+		]
+	  }
+	}
+  },
+  "book": {
+	"name": "书",
+	"sprite": "res://assets/objects/book.png",
+	"dialogue": {
+	  "start": {
+		"say": [
+		  ["这是 书。", "This is a book."],
+		  ["我 喜欢 看 书。", "I like reading."]
+		]
+	  }
+	}
+  },
+  "toy": {
+	"name": "玩具",
+	"sprite": "res://assets/objects/toy.png",
+	"dialogue": {
+	  "start": {
+		"say": [
+		  ["这是 玩具。", "This is a toy."],
+		  ["这是 弟弟 的 玩具。", "This is my little brother's toy."]
+		]
+	  }
+	}
+  },
+  "towel": {
+	"name": "毛巾",
+	"sprite": "res://assets/objects/towel.png",
+	"dialogue": {
+	  "start": {
+		"say": [
+		  ["这是 毛巾。", "This is a towel."],
+		  ["毛巾 是 白色 的。", "The towel is white."]
+		]
+	  }
+	}
+  },
+  "phone": {
+	"name": "手机",
+	"sprite": "res://assets/objects/phone.png",
+	"dialogue": {
+	  "start": {
+		"say": [
+		  ["这是 手机。", "This is a cell phone."],
+		  ["姐姐 喜欢 用 手机 打电话。", "My big sister likes making calls on a cell phone."]
+		]
+	  }
+	}
+  },
+  "school_bag": {
+	"name": "书包",
+	"sprite": "res://assets/objects/school_bag.png",
+	"dialogue": {
+	  "start": {
+		"say": [
+		  ["这是 书包。", "This is a school bag."],
+		  ["书包 里 有 书。", "There are books in the school bag."]
+		]
+	  }
+	}
+  },
+  "egg": {
+	"name": "鸡蛋",
+	"sprite": "res://assets/objects/egg.png",
+	"list_en": "eggs",
+	"dialogue": {
+	  "start": {
+		"say": [["这是 鸡蛋。", "This is an egg."]]
+	  }
+	}
+  },
+  "milk": {
+	"name": "牛奶",
+	"sprite": "res://assets/objects/milk.png",
+	"list_en": "milk",
+	"dialogue": {
+	  "start": {
+		"say": [["这是 牛奶。", "This is milk."]]
+	  }
+	}
+  },
+  "apple": {
+	"name": "苹果",
+	"sprite": "res://assets/objects/apple.png",
+	"list_en": "apples",
+	"dialogue": {
+	  "start": {
+		"say": [["这是 苹果。", "This is an apple."]]
+	  }
+	}
+  },
+  "banana": {
+	"name": "香蕉",
+	"sprite": "res://assets/objects/banana.png",
+	"list_en": "bananas",
+	"dialogue": {
+	  "start": {
+		"say": [["这是 香蕉。", "This is a banana."]]
+	  }
+	}
+  },
+  "grapes": {
+	"name": "葡萄",
+	"sprite": "res://assets/objects/grapes.png",
+	"list_en": "grapes",
+	"dialogue": {
+	  "start": {
+		"say": [["这是 葡萄。", "This is grapes."]]
+	  }
+	}
+  },
+  "carrot": {
+	"name": "胡萝卜",
+	"sprite": "res://assets/objects/carrot.png",
+	"list_en": "carrots",
+	"dialogue": {
+	  "start": {
+		"say": [["这是 胡萝卜。", "This is a carrot."]]
+	  }
+	}
+  },
+  "cucumber": {
+	"name": "黄瓜",
+	"sprite": "res://assets/objects/cucumber.png",
+	"list_en": "cucumbers",
+	"dialogue": {
+	  "start": {
+		"say": [["这是 黄瓜。", "This is a cucumber."]]
+	  }
+	}
+  },
+  "tofu": {
+	"name": "豆腐",
+	"sprite": "res://assets/objects/tofu.png",
+	"list_en": "tofu",
+	"dialogue": {
+	  "start": {
+		"say": [["这是 豆腐。", "This is tofu."]]
+	  }
+	}
+  },
+  "cheese": {
+	"name": "奶酪",
+	"sprite": "res://assets/objects/cheese.png",
+	"list_en": "cheese",
+	"dialogue": {
+	  "start": {
+		"say": [["这是 奶酪。", "This is cheese."]]
+	  }
+	}
+  },
+  "bread": {
+	"name": "面包",
+	"sprite": "res://assets/objects/bread.png",
+	"list_en": "bread",
+	"dialogue": {
+	  "start": {
+		"say": [["这是 面包。", "This is bread."]]
+	  }
+	}
+  },
+  "water": {
+	"name": "水",
+	"sprite": "res://assets/objects/water.png",
+	"list_en": "water",
+	"dialogue": {
+	  "start": {
+		"say": [["这是 水。", "This is water."]]
+	  }
+	}
+  },
+  "juice": {
+	"name": "果汁",
+	"sprite": "res://assets/objects/juice.png",
+	"list_en": "juice",
+	"dialogue": {
+	  "start": {
+		"say": [["这是 果汁。", "This is juice."]]
+	  }
+	}
   }
 }

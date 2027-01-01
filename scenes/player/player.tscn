@@ -13,7 +13,7 @@ script = ExtResource("1")
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=152016255]
 texture_filter = 1
 position = Vector2(0, -55)
-scale = Vector2(3.5, 3.5)
+scale = Vector2(2, 2)
 sprite_frames = ExtResource("2")
 animation = &"idle_down"
 autoplay = "idle_down"
@@ -23,5 +23,6 @@ position = Vector2(-1, 0.5)
 shape = SubResource("BodyShape")
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=184103218]
-zoom = Vector2(1.5, 1.5)
+offset = Vector2(0, -30)
+zoom = Vector2(2, 2)
 position_smoothing_enabled = true

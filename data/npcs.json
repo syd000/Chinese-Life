@@ -1,45 +1,262 @@
 {
   "mom": {
 	"name": "妈妈",
-	"sprite": "res://assets/characters/mom.png",
+	"sprite": "res://assets/characters/sprites/mom.png",
 	"emotion": "happy",
 	"wander": 10,
 	"dialogue": {
 	  "start": {
-		"say": [["这是 我的 妈妈。", "This is my mother."]],
-		"choices": [["和 她 说话", "Talk to her", "talk"]]
+		"say": [
+		  ["这是 我的 妈妈。", "This is my mom."],
+		  ["她 很 会 做饭。", "She is a very good cook."]
+		],
+		"choices": [
+		  ["和 她 说话", "Talk to her", "talk"],
+		  ["给 妈妈 牛奶", "Give Mom the milk", "give", "has_item"]
+		]
 	  },
 	  "talk": {
-		"say": [["你 今天 想 吃 什么？", "What do you want to eat today?"]],
+		"say": [["你 今天 好 吗？", "How are you today?"]],
+		"choices": [
+		  ["我 很 好。", "I'm very good.", "food"],
+		  ["我 有点 累。", "I'm a little tired.", "food"]
+		]
+	  },
+	  "food": {
+		"say": [["你 想 吃 东西 吗？", "Do you want something to eat?"]],
 		"choices": [
 		  ["我 想 吃 面条。", "I want to eat noodles.", "okay"],
 		  ["我 想 吃 米饭。", "I want to eat rice.", "okay"],
-		  ["我 不 知道。", "I don't know.", "unsure"]
+		  ["我 不 饿。", "I'm not hungry.", "unsure"]
 		]
 	  },
-	  "okay":   { "say": [["好的！", "Okay!"]] },
-	  "unsure": { "say": [["没关系。", "That's okay."]] }
+	  "okay": {
+		"say": [["好的！", "Okay!"]],
+		"choices": [["要 我 帮忙 吗？", "Do you want me to help?", "quest"]]
+	  },
+	  "unsure": {
+		"say": [["没关系。", "That's okay."]],
+		"choices": [["要 我 帮忙 吗？", "Do you want me to help?", "quest"]]
+	  },
+	  "quest": {
+		"say": [["请 你 去 冰箱 拿 牛奶， 好 吗？", "Please go get the milk from the refrigerator, okay?"]],
+		"choices": [
+		  ["好的， 我 去 拿。", "Okay, I'll go get it.", "accept"],
+		  ["等一下 吧。", "Maybe in a moment.", "later"]
+		]
+	  },
+	  "accept": {
+		"start_quest": "milk",
+		"say": [["谢谢 你！", "Thank you!"]]
+	  },
+	  "later": {
+		"say": [["好的， 不 忙。", "Okay, no rush."]]
+	  },
+	  "give": {
+		"finish_quest": true,
+		"say": [["谢谢 你！ 你 真 棒！", "Thank you! You're great!"]]
+	  }
 	}
   },
-
   "dad": {
 	"name": "爸爸",
-	"sprite": "res://assets/characters/dad.png",
+	"sprite": "res://assets/characters/sprites/dad.png",
 	"emotion": "happy",
 	"wander": 40,
 	"dialogue": {
 	  "start": {
-		"say": [["这是 我的 爸爸。", "This is my father."]],
+		"say": [
+		  ["这是 我的 爸爸。", "This is my dad."],
+		  ["他 很 喜欢 看 电视。", "He really likes watching TV."]
+		],
 		"choices": [["和 他 说话", "Talk to him", "talk"]]
 	  },
 	  "talk": {
-		"say": [["你 想 帮忙 吗？", "Do you want to help?"]],
+		"say": [
+		  ["我 在 看 电视。", "I'm watching TV."],
+		  ["你 想 一起 看 吗？", "Do you want to watch together?"]
+		],
 		"choices": [
-		  ["好的！", "Okay!", "yes"],
+		  ["你 在 看 什么？", "What are you watching?", "show"],
+		  ["好的！", "Okay!", "watch"],
 		  ["不 了。", "No thanks.", ""]
 		]
 	  },
-	  "yes": { "say": [["我们 去 花园。", "Let's go to the garden."]] }
+	  "show": {
+		"say": [["我 在 看 足球 比赛。", "I'm watching a soccer game."]],
+		"choices": [["我 也 想 看。", "I want to watch too.", "watch"]]
+	  },
+	  "watch": {
+		"say": [["好的， 坐 这里 吧。", "Okay, sit here."]]
+	  }
+	}
+  },
+  "older_sister": {
+	"name": "姐姐",
+	"sprite": "res://assets/characters/sprites/older_sister.png",
+	"emotion": "happy",
+	"wander": 15,
+	"dialogue": {
+	  "start": {
+		"say": [
+		  ["这是 我的 姐姐。", "This is my big sister."],
+		  ["她 很 漂亮。", "She is very pretty."]
+		],
+		"choices": [["和 她 说话", "Talk to her", "talk"]]
+	  },
+	  "talk": {
+		"say": [["我 在 打电话。", "I'm talking on the phone."]],
+		"choices": [
+		  ["你 在 和 谁 说话？", "Who are you talking to?", "who"],
+		  ["好的， 我 等 你。", "Okay, I'll wait for you.", "wait"]
+		]
+	  },
+	  "who": {
+		"say": [["我 在 和 朋友 说话。", "I'm talking with a friend."]]
+	  },
+	  "wait": {
+		"say": [["谢谢！", "Thanks!"]]
+	  }
+	}
+  },
+  "older_brother": {
+	"name": "哥哥",
+	"sprite": "res://assets/characters/sprites/older_brother.png",
+	"emotion": "happy",
+	"wander": 15,
+	"dialogue": {
+	  "start": {
+		"say": [
+		  ["这是 我的 哥哥。", "This is my big brother."],
+		  ["他 很 高。", "He is very tall."]
+		],
+		"choices": [["和 他 说话", "Talk to him", "talk"]]
+	  },
+	  "talk": {
+		"say": [["我 在 学习。", "I'm studying."]],
+		"choices": [
+		  ["你 在 学 什么？", "What are you studying?", "subject"],
+		  ["我 可以 帮 你 吗？", "Can I help you?", "help"]
+		]
+	  },
+	  "subject": {
+		"say": [["我 在 学 中文。", "I'm studying Chinese."]]
+	  },
+	  "help": {
+		"say": [["不用 了， 谢谢。", "No need, thanks."]]
+	  }
+	}
+  },
+  "younger_brother": {
+	"name": "弟弟",
+	"sprite": "res://assets/characters/sprites/younger_brother.png",
+	"emotion": "happy",
+	"wander": 50,
+	"dialogue": {
+	  "start": {
+		"say": [
+		  ["这是 我的 弟弟。", "This is my little brother."],
+		  ["他 很 可爱。", "He is very cute."]
+		],
+		"choices": [["和 他 说话", "Talk to him", "talk"]]
+	  },
+	  "talk": {
+		"say": [["我 饿 了。", "I'm hungry."]],
+		"choices": [
+		  ["你 想 吃 什么？", "What do you want to eat?", "want"],
+		  ["我们 去 找 妈妈 吧。", "Let's go find Mom.", "find"]
+		]
+	  },
+	  "want": {
+		"say": [["我 想 吃 香蕉。", "I want to eat a banana."]]
+	  },
+	  "find": {
+		"say": [["好啊！", "Sure!"]]
+	  }
+	}
+  },
+  "younger_sister": {
+	"name": "妹妹",
+	"sprite": "res://assets/characters/sprites/younger_sister.png",
+	"emotion": "happy",
+	"wander": 45,
+	"dialogue": {
+	  "start": {
+		"say": [
+		  ["这是 我的 妹妹。", "This is my little sister."],
+		  ["她 很 喜欢 玩。", "She really likes to play."]
+		],
+		"choices": [["和 她 说话", "Talk to her", "talk"]]
+	  },
+	  "talk": {
+		"say": [["我 渴 了。", "I'm thirsty."]],
+		"choices": [
+		  ["你 想 喝 什么？", "What do you want to drink?", "want"],
+		  ["喝 一点 水 吧。", "Have a little water.", "water"]
+		]
+	  },
+	  "want": {
+		"say": [["我 想 喝 果汁。", "I want to drink juice."]]
+	  },
+	  "water": {
+		"say": [["好的， 谢谢 你！", "Okay, thank you!"]]
+	  }
+	}
+  },
+  "grandpa": {
+	"name": "爷爷",
+	"sprite": "res://assets/characters/sprites/grandpa.png",
+	"emotion": "happy",
+	"wander": 8,
+	"dialogue": {
+	  "start": {
+		"say": [
+		  ["这是 我的 爷爷。", "This is my grandpa."],
+		  ["他 很 喜欢 喝 茶。", "He really likes drinking tea."]
+		],
+		"choices": [["和 他 说话", "Talk to him", "talk"]]
+	  },
+	  "talk": {
+		"say": [["你 累 吗？", "Are you tired?"]],
+		"choices": [
+		  ["我 很 累。", "I'm very tired.", "rest"],
+		  ["我 不 累。", "I'm not tired.", "good"]
+		]
+	  },
+	  "rest": {
+		"say": [["那 你 休息 一下 吧。", "Then take a little rest."]]
+	  },
+	  "good": {
+		"say": [["很 好！", "Very good!"]]
+	  }
+	}
+  },
+  "grandma": {
+	"name": "奶奶",
+	"sprite": "res://assets/characters/sprites/grandma.png",
+	"emotion": "happy",
+	"wander": 8,
+	"dialogue": {
+	  "start": {
+		"say": [
+		  ["这是 我的 奶奶。", "This is my grandma."],
+		  ["她 人 很 好。", "She is very kind."]
+		],
+		"choices": [["和 她 说话", "Talk to her", "talk"]]
+	  },
+	  "talk": {
+		"say": [["你 累 了 吗？", "Are you tired?"]],
+		"choices": [
+		  ["有点 累。", "A little tired.", "rest"],
+		  ["我 不 累。", "I'm not tired.", "good"]
+		]
+	  },
+	  "rest": {
+		"say": [["快 去 休息 吧。", "Go and get some rest."]]
+	  },
+	  "good": {
+		"say": [["那 就 好。", "That's good, then."]]
+	  }
 	}
   }
 }
